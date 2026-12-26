@@ -7,10 +7,16 @@ See in [Graylog](https://graylog.org) which visitors came through a VPN, Tor or 
 
 ## Getting Started
 
-Your mail server logged four thousand failed sign-ins last night, all with a `source_ip`. Once the pack is in, this search leaves the ones that came through Tor or a rented server:
+Your mail server logged four thousand failed sign-ins last night, all with a `source_ip`. Once the pack is in, this search leaves the ones that came through a VPN or Tor:
 
 ```text
-source_ip_tor:true OR (source_ip_hosting:true AND NOT source_ip_relay:true)
+source_ip_vpn:true OR source_ip_tor:true
+```
+
+Many more come from rented servers, which a key on a paid plan finds as well:
+
+```text
+source_ip_hosting:true AND NOT source_ip_relay:true
 ```
 
 You need Graylog 7.0 or newer.
@@ -33,7 +39,7 @@ action:login AND outcome:success AND source_ip_tor:true
 
 Give it a notification, and ask that person for a second factor before they go on. Do the same with `source_ip_vpn:true` only where your staff have no reason to be on a VPN, or it goes off all day.
 
-Never alert on `source_ip_hosting` or a proxy field by itself. iPhones with iCloud Private Relay come from addresses that are often both, so add `AND NOT source_ip_relay:true`, as in the first search.
+Never alert on `source_ip_hosting` or a proxy field by itself. iPhones with iCloud Private Relay come from addresses that are often both, so add `AND NOT source_ip_relay:true`, as in the search for rented servers.
 
 ## Fields
 
