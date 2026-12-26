@@ -72,7 +72,7 @@ The address and your key go to `https://api.vpndetection.io`, and nothing else f
 
 ## A new version, or a new key
 
-Graylog can't upgrade a pack where it is, and it refuses to install a second one next to it. Uninstall yours on its page under **System** > **Content Packs**, upload and install the new one, and repeat steps 4 and 5.
+Graylog can't upgrade a pack where it is, and it refuses to install a second one next to it. Uninstall yours on its page under **System** > **Content Packs**, upload and install the new one, and repeat steps 4 and 5. The pipeline goes with the old pack, so a rule you copied for `client_ip` or another field stops until you add it to the new pipeline's first stage.
 
 For a new key alone, edit the **VPNDetection** data adapter and replace the value of its `X-Api-Key` header. Delete the old key in the console, since the record of the installation goes on showing it.
 
